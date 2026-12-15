@@ -251,7 +251,7 @@ section { position: relative; padding: clamp(90px, 13vw, 180px) var(--gutter); m
 /* ---------- Numbers ---------- */
 
 .numbers__head { margin-bottom: 60px; }
-.numbers__grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-2); }
+.numbers__grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-2); }
 .num { padding: 30px 24px 10px 0; border-right: 1px solid var(--line); }
 .num + .num { padding-left: 24px; }
 .num:last-child { border-right: 0; }
@@ -340,19 +340,11 @@ section { position: relative; padding: clamp(90px, 13vw, 180px) var(--gutter); m
 .girl[data-state="out"] .girl__egg svg { filter: grayscale(1) drop-shadow(6px 6px 0 rgba(0,0,0,.45)); opacity: .45; }
 .girl h3 { font-size: 30px; letter-spacing: -.03em; font-variation-settings: "opsz" 48; margin-bottom: 8px; }
 .girl__line { margin: 0; font-size: 14.5px; color: var(--bone-2); line-height: 1.5; }
-.girl__more {
-  display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease);
-}
-.girl__more > div { overflow: hidden; }
-.girl:hover .girl__more, .girl:focus-visible .girl__more, .girl.is-open .girl__more { grid-template-rows: 1fr; }
-.girl__facts { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px dashed var(--line-2); font: 12px/1.7 var(--mono); color: var(--muted); }
-.girl__facts dt { float: left; clear: left; width: 62px; color: var(--bone-2); }
-.girl__facts dd { margin: 0 0 0 62px; }
-.swatch { display: inline-block; width: 10px; height: 10px; vertical-align: -1px; margin-right: 4px; border: 1px solid var(--line-2); }
 
 /* ---------- Server ---------- */
 
 .server { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 90px); align-items: start; }
+.server__intro .plain { font-style: italic; color: var(--bone); }
 .server__intro p { color: var(--bone-2); margin: 24px 0 0; max-width: 520px; }
 .server__intro .server__try { color: var(--bone); font-weight: 600; margin-top: 34px; }
 .scenario { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -447,6 +439,27 @@ section { position: relative; padding: clamp(90px, 13vw, 180px) var(--gutter); m
 .callout { margin-top: 30px; padding: 20px 22px; border-left: 4px solid var(--pink); background: var(--ink-2); font-size: 18px; }
 .callout b { color: var(--pink); }
 
+/* ---------- Credits ---------- */
+
+.credit-card {
+  display: grid; gap: 14px;
+  padding: clamp(26px, 4vw, 48px);
+  border: 1px solid var(--bone);
+  text-decoration: none;
+  background: var(--ink-2);
+  box-shadow: 0 0 0 var(--pink);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .3s;
+}
+.credit-card:hover { transform: translate(-5px, -5px); box-shadow: 10px 10px 0 var(--pink); border-color: var(--pink); }
+.credit-card__who { font-size: clamp(30px, 5vw, 68px); font-weight: 750; letter-spacing: -.04em; line-height: 1; font-variation-settings: "opsz" 96; overflow-wrap: anywhere; }
+.credit-card__repo { font: 14px/1.4 var(--mono); color: var(--pink); overflow-wrap: anywhere; }
+.credit-card__repo i { font-style: normal; display: inline-block; transition: transform .3s var(--ease); }
+.credit-card:hover .credit-card__repo i { transform: translate(3px, -3px); }
+.credit-card__text { max-width: 720px; color: var(--bone-2); font-size: 18px; }
+.credits__more { margin-top: 50px; align-items: start; }
+.callout { margin-top: 0; }
+.hero__lede a { color: var(--bone); text-decoration-color: var(--pink); text-underline-offset: 4px; }
+
 /* ---------- Footer ---------- */
 
 .foot { padding: 60px var(--gutter) 30px; border-top: 1px solid var(--line); overflow: hidden; }
@@ -472,12 +485,10 @@ section { position: relative; padding: clamp(90px, 13vw, 180px) var(--gutter); m
 
 @media (max-width: 1080px) {
   .roster__grid { grid-template-columns: repeat(3, 1fr); }
-  .numbers__grid { grid-template-columns: repeat(2, 1fr); }
-  .num:nth-child(2) { border-right: 0; }
-  .num:nth-child(3) { padding-left: 0; }
-  .num:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 860px) {
+  .numbers__grid { grid-template-columns: 1fr; }
+  .num, .num + .num { padding-left: 0; border-right: 0; border-top: 1px solid var(--line); }
   .nav__links { display: none; }
   .nav__cta { margin-left: auto; }
   .hero__grid, .server, .origins__grid, .leftout__cols { grid-template-columns: 1fr; }

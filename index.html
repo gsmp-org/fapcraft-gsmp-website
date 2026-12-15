@@ -59,6 +59,7 @@
     <a href="#server">Server</a>
     <a href="#build">Build</a>
     <a href="#play">Play 1.12.2</a>
+    <a href="#credits">Credits</a>
   </nav>
   <a class="nav__cta" href="https://github.com/gsmp-org/fapcraft-gsmp" rel="noreferrer">Source <span aria-hidden="true">↗</span></a>
 </header>
@@ -80,15 +81,15 @@
 
   <div class="hero__grid">
     <p class="hero__lede">
-      Fapcraft (the Jenny Mod) was a closed, obfuscated 1.12.2 Forge mod. We deobfuscated it,
-      named every class, and are now porting it to <b>Minecraft 26.1.2</b> on <b>NeoForge</b> with
-      <b>GeckoLib&nbsp;5</b>, with the server checking every request instead of trusting the client.
+      Fapcraft (the Jenny Mod) was a closed 1.12.2 mod that nobody could look inside.
+      <a href="https://github.com/ReverseEngineeringEnthusiasts/Jenny-Mod-Fapcraft" rel="noreferrer">ReverseEngineeringEnthusiasts</a>
+      opened it up. We're bringing it to <b>Minecraft 26.1.2</b>, safer and ready for multiplayer servers.
     </p>
     <div class="hero__stack" aria-label="Target platform">
       <div class="stack-row"><span>Minecraft</span><b>26.1.2</b></div>
-      <div class="stack-row"><span>Loader</span><b>NeoForge 26.1.2.130</b></div>
-      <div class="stack-row"><span>Animation</span><b>GeckoLib 5.5.3</b></div>
-      <div class="stack-row"><span>Java</span><b>25</b></div>
+      <div class="stack-row"><span>Mod loader</span><b>NeoForge</b></div>
+      <div class="stack-row"><span>Status</span><b>In progress</b></div>
+      <div class="stack-row"><span>Based on</span><b>ReverseEngineeringEnthusiasts</b></div>
     </div>
   </div>
 
@@ -106,8 +107,8 @@
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">
-    <span>Jenny</span><b>✦</b><span>Ellie</span><b>✦</b><span>Bia</span><b>✦</b><span>Slime girl</span><b>✦</b><span>Bee</span><b>✦</b><span>Luna</span><b>✦</b><span>Allie</span><b>✦</b><span>server-side scenes</span><b>✦</b><span>GameTests</span><b>✦</b>
-    <span>Jenny</span><b>✦</b><span>Ellie</span><b>✦</b><span>Bia</span><b>✦</b><span>Slime girl</span><b>✦</b><span>Bee</span><b>✦</b><span>Luna</span><b>✦</b><span>Allie</span><b>✦</b><span>server-side scenes</span><b>✦</b><span>GameTests</span><b>✦</b>
+    <span>Jenny</span><b>✦</b><span>Ellie</span><b>✦</b><span>Bia</span><b>✦</b><span>Slime girl</span><b>✦</b><span>Bee</span><b>✦</b><span>Luna</span><b>✦</b><span>Allie</span><b>✦</b><span>26.1.2</span><b>✦</b>
+    <span>Jenny</span><b>✦</b><span>Ellie</span><b>✦</b><span>Bia</span><b>✦</b><span>Slime girl</span><b>✦</b><span>Bee</span><b>✦</b><span>Luna</span><b>✦</b><span>Allie</span><b>✦</b><span>26.1.2</span><b>✦</b>
   </div>
 </div>
 
@@ -119,24 +120,19 @@
   </div>
   <div class="numbers__grid">
     <article class="num reveal">
-      <div class="num__pair"><span class="num__from" data-count="47">0</span><span class="num__arrow">→</span><span class="num__to" data-count="2">0</span></div>
-      <h3>network packets</h3>
-      <p>About 47 packets in 1.12.2, many of them trusting the client, are replaced by two payloads the server validates.</p>
+      <div class="num__pair"><span class="num__to num__to--solo" data-count="7">0</span><span class="num__of">/ 11</span></div>
+      <h3>characters ported</h3>
+      <p>Seven girls are already in. A few more are waiting on design decisions.</p>
     </article>
     <article class="num reveal">
-      <div class="num__pair"><span class="num__from" data-count="351">0</span><span class="num__arrow">→</span><span class="num__to" data-count="43">0</span></div>
-      <h3>Java files</h3>
-      <p>351 decompiled files (about 69,000 lines) against 43 in the port (about 6,000), measured after Jenny, Ellie and the companions.</p>
+      <div class="num__pair"><span class="num__from" data-count="47">0</span><span class="num__arrow">→</span><span class="num__to" data-count="2">0</span></div>
+      <h3>ways in for cheaters</h3>
+      <p>The old mod believed almost anything a player's game told it. The port listens for two kinds of request and checks both.</p>
     </article>
     <article class="num reveal">
       <div class="num__pair"><span class="num__to num__to--solo" data-count="60">0</span></div>
-      <h3>GameTests passing</h3>
-      <p>In-game tests on a real test server cover scene flow, range, ownership, prices, other players and every girl's refusals.</p>
-    </article>
-    <article class="num reveal">
-      <div class="num__pair"><span class="num__to num__to--solo" data-count="7">0</span><span class="num__of">/ 11</span></div>
-      <h3>characters ported</h3>
-      <p>Seven girls are in. Kobolds, goblins and Galath wait on design decisions; Manglelie stays out on purpose.</p>
+      <h3>in-game tests</h3>
+      <p>Every girl and every scene is tested automatically, so fixes don't break other things.</p>
     </article>
   </div>
 </section>
@@ -149,29 +145,28 @@
     <p class="section-head__sub">Updated December 2026. Not ready to play yet: expect missing features and breaking changes.</p>
   </div>
 
-  <div class="meter reveal" role="img" aria-label="Areas in the list below: 4 of 7 done, 1 waiting on a decision, 2 not started">
+  <div class="meter reveal" role="img" aria-label="Areas in the list below: 3 of 6 done, 1 waiting on a decision, 2 not started">
     <div class="meter__bar">
-      <span class="meter__seg meter__seg--done" style="--w:57.1%"></span>
-      <span class="meter__seg meter__seg--wait" style="--w:14.3%"></span>
-      <span class="meter__seg meter__seg--todo" style="--w:28.6%"></span>
+      <span class="meter__seg meter__seg--done" style="--w:50%"></span>
+      <span class="meter__seg meter__seg--wait" style="--w:16.7%"></span>
+      <span class="meter__seg meter__seg--todo" style="--w:33.3%"></span>
     </div>
     <div class="meter__legend">
       <span><i class="k k--done"></i>Done</span>
       <span><i class="k k--wait"></i>Needs a decision</span>
       <span><i class="k k--todo"></i>Not started</span>
-      <span class="meter__basis">share of the areas listed below, left-out content not counted</span>
+      
     </div>
   </div>
 
   <ol class="ledger">
-    <li class="ledger__row reveal" data-state="done"><span class="ledger__state">Done</span><span class="ledger__area">Scene engine, server validation, partner rendering, HUD, controls</span><span class="ledger__note">Timings read from the animation files; every player sees the same scene.</span></li>
-    <li class="ledger__row reveal" data-state="done"><span class="ledger__state">Done</span><span class="ledger__area">Companions</span><span class="ledger__note">Follow, home, equipment screen, armor by material, melee and bow combat, downed instead of dead.</span></li>
-    <li class="ledger__row reveal" data-state="done"><span class="ledger__state">Done</span><span class="ledger__area">Jenny, Ellie, Bia</span><span class="ledger__note">Entities, models, menus, dialogue, sounds; bed scenes share one bed search.</span></li>
-    <li class="ledger__row reveal" data-state="done"><span class="ledger__state">Done</span><span class="ledger__area">Slime girl, Bee, Luna, Allie</span><span class="ledger__note">Scenes start from their menu. Pregnancy, Luna's idle fishing and natural spawns are still to come.</span></li>
-    <li class="ledger__row reveal" data-state="wait"><span class="ledger__state">Decision</span><span class="ledger__area">Kobold tribes, goblins, Galath</span><span class="ledger__note">Parts of their 1.12.2 content need a rework before porting.</span></li>
-    <li class="ledger__row reveal" data-state="todo"><span class="ledger__state">To do</span><span class="ledger__area">Items, commands, world generation, natural spawns, config</span><span class="ledger__note">12 items, 5 commands, houses, loot tables and <code>sexmod.json</code>.</span></li>
-    <li class="ledger__row reveal" data-state="todo"><span class="ledger__state">To do</span><span class="ledger__area">Player forms, NPC editor wand, custom models, guide book</span><span class="ledger__note">The customisation side of the mod.</span></li>
-    <li class="ledger__row reveal" data-state="out"><span class="ledger__state">Left out</span><span class="ledger__area">Manglelie, forced scenes, potion on NPC girls</span><span class="ledger__note">Not ported, on purpose. See below.</span></li>
+    <li class="ledger__row reveal" data-state="done"><span class="ledger__state">Done</span><span class="ledger__area">Scenes and controls</span><span class="ledger__note">Every player nearby sees the same thing, and you can leave at any time.</span></li>
+    <li class="ledger__row reveal" data-state="done"><span class="ledger__state">Done</span><span class="ledger__area">Companions</span><span class="ledger__note">Girls follow you, keep a home, wear armor and fight at your side.</span></li>
+    <li class="ledger__row reveal" data-state="done"><span class="ledger__state">Done</span><span class="ledger__area">Jenny, Ellie, Bia, Slime girl, Bee, Luna, Allie</span><span class="ledger__note">Seven girls with their menus, voices and scenes.</span></li>
+    <li class="ledger__row reveal" data-state="wait"><span class="ledger__state">Decision</span><span class="ledger__area">Kobolds, goblins, Galath</span><span class="ledger__note">Some of their old content needs rethinking first.</span></li>
+    <li class="ledger__row reveal" data-state="todo"><span class="ledger__state">To do</span><span class="ledger__area">Items, houses in the world, natural spawns</span><span class="ledger__note">For now, girls come from spawn eggs.</span></li>
+    <li class="ledger__row reveal" data-state="todo"><span class="ledger__state">To do</span><span class="ledger__area">Playing as a girl, custom models, guide book</span><span class="ledger__note">The customisation side of the mod.</span></li>
+    <li class="ledger__row reveal" data-state="out"><span class="ledger__state">Left out</span><span class="ledger__area">Forced scenes and Manglelie</span><span class="ledger__note">Not coming back, on purpose. See below.</span></li>
   </ol>
 </section>
 
@@ -180,7 +175,7 @@
   <div class="section-head reveal">
     <p class="eyebrow">03 — Roster</p>
     <h2>Every girl, by her spawn egg.</h2>
-    <p class="section-head__sub">Egg colours are the ones registered in the 1.12.2 source. Hover an egg; tap one on a phone.</p>
+    <p class="section-head__sub">Each egg uses her colours from the original mod.</p>
   </div>
 
   <div class="roster__grid" id="roster-grid">
@@ -192,8 +187,8 @@
 <section class="server" id="server">
   <div class="server__intro reveal">
     <p class="eyebrow">04 — Design</p>
-    <h2>The client asks.<br><em>The server decides.</em></h2>
-    <p>The 1.12.2 mod trusted whatever a client sent: any player could teleport other players, overwrite inventories or give themselves diamonds. In the port, a client sends only an option id or a scene input. The server runs every check before anything happens.</p>
+    <h2>Your game asks.<br><em>The server decides.</em></h2>
+    <p>In the old mod, a player with a modified game could teleport other players or give themselves diamonds. In the port, your game can only <em class="plain">ask</em>. The server checks the request and decides.</p>
     <p class="server__try">Pick a request and watch it go through the checks.</p>
     <div class="scenario" role="radiogroup" aria-label="Request to simulate">
       <button type="button" role="radio" aria-checked="true" data-s="ok">Normal request</button>
@@ -207,13 +202,13 @@
 
   <div class="flow reveal" aria-live="polite">
     <div class="flow__packet">
-      <span class="flow__label">client → server</span>
-      <code id="packet">{ "option": "blowjob" }</code>
+      <span class="flow__label">your game asks</span>
+      <code id="packet"></code>
     </div>
     <ol class="flow__checks" id="checks">
-      <li data-c="who"><span class="dot"></span><span class="t">Who is asking?</span><span class="r"></span></li>
-      <li data-c="range"><span class="dot"></span><span class="t">Within range?</span><span class="r"></span></li>
-      <li data-c="owner"><span class="dot"></span><span class="t">Owns her, or she's free?</span><span class="r"></span></li>
+      <li data-c="who"><span class="dot"></span><span class="t">Is it a real option?</span><span class="r"></span></li>
+      <li data-c="range"><span class="dot"></span><span class="t">Close enough?</span><span class="r"></span></li>
+      <li data-c="owner"><span class="dot"></span><span class="t">Is she yours, or free?</span><span class="r"></span></li>
       <li data-c="busy"><span class="dot"></span><span class="t">Is she busy?</span><span class="r"></span></li>
       <li data-c="pay"><span class="dot"></span><span class="t">Can they pay?</span><span class="r"></span></li>
     </ol>
@@ -228,7 +223,7 @@
     <h2>Every scene in the port is consensual.</h2>
     <div class="leftout__cols">
       <p>The player picks each scene from the girl's menu, both characters are adults, and the player can leave at any time. 1.12.2 content that doesn't fit is left out: forced scenes, Manglelie, and the horny potion used on NPC girls.</p>
-      <p>Scenes that started when a player simply walked close to the bee or the slime girl now start from their menu instead. <code>CONTENT-EXCLUSIONS.md</code> lists each item, where it sits in the 1.12.2 source and why it was left out.</p>
+      <p>Scenes that used to start when you simply walked close to the bee or the slime girl now start from their menu instead. Nothing happens unless you choose it.</p>
     </div>
   </div>
 </section>
@@ -236,9 +231,9 @@
 <!-- BUILD -->
 <section class="build" id="build">
   <div class="section-head reveal">
-    <p class="eyebrow">06 — Build it</p>
-    <h2>Three commands and Java 25.</h2>
-    <p class="section-head__sub">The jar needs NeoForge 26.1.2 and GeckoLib 5.5.3 or later. 1.12.2 assets are converted at build time, so both versions share one copy.</p>
+    <p class="eyebrow">06 — For developers</p>
+    <h2>Build it yourself.</h2>
+    <p class="section-head__sub">The port isn't ready to play yet, but you can build and try it. You need Java 25.</p>
   </div>
 
   <div class="term reveal">
@@ -260,7 +255,7 @@
   <div class="section-head reveal">
     <p class="eyebrow">07 — Play today</p>
     <h2>Until the port is done, play 1.12.2.</h2>
-    <p class="section-head__sub">The 1.12.2 build is the last playable one, with many bug fixes and a custom model browser. Get it only from the official releases page below.</p>
+    <p class="section-head__sub">The 1.12.2 version by ReverseEngineeringEnthusiasts is the one to play for now. Download it only from their releases page below.</p>
   </div>
 
   <div class="steps reveal">
@@ -274,19 +269,25 @@
   </div>
 </section>
 
-<!-- ORIGINS -->
-<section class="origins">
-  <div class="origins__grid">
-    <div class="reveal">
-      <p class="eyebrow">08 — Origins</p>
-      <h2>Readable source, so you can check it yourself.</h2>
-    </div>
+<!-- CREDITS -->
+<section class="credits" id="credits">
+  <div class="section-head reveal">
+    <p class="eyebrow">08 — Credits</p>
+    <h2>None of this exists without them.</h2>
+  </div>
+
+  <a class="credit-card reveal" href="https://github.com/ReverseEngineeringEnthusiasts/Jenny-Mod-Fapcraft" rel="noreferrer">
+    <span class="credit-card__who">ReverseEngineeringEnthusiasts</span>
+    <span class="credit-card__repo">github.com/ReverseEngineeringEnthusiasts/Jenny-Mod-Fapcraft <i aria-hidden="true">↗</i></span>
+    <span class="credit-card__text">They deobfuscated the original mod, turning a locked, unreadable file into source code anyone can read, and started the port to modern Minecraft. This project builds directly on their work. Go give them a star.</span>
+  </a>
+
+  <div class="origins__grid credits__more">
     <div class="origins__text reveal">
-      <p>The later official builds were obfuscated with ZKM&nbsp;13. They were deobfuscated, decompiled and remapped until every class, method and field had a meaningful name, and the pipeline is documented in the repository.</p>
-      <p>Searching for "Jenny Mod" leads to sites full of malware and adware, and the remaining "official" channel asks for government ID on Discord. With the full source here, you can see what the mod does: the only outside connection it makes is to the Mojang API, to fetch player skins.</p>
-      <aside class="callout">
-        <b>Never give your ID to anyone</b> to download a Minecraft mod.
-      </aside>
+      <p>Searching for "Jenny Mod" leads to sites full of malware, and the remaining "official" channel asks for a government ID on Discord. Thanks to their work, the full source is open: you can see for yourself that the only thing the mod connects to is Mojang, to load player skins.</p>
+    </div>
+    <div class="reveal">
+      <aside class="callout"><b>Never give your ID to anyone</b> to download a Minecraft mod.</aside>
     </div>
   </div>
 </section>
@@ -302,11 +303,11 @@
     </div>
     <div>
       <p class="eyebrow">Attribution</p>
-      <p>Original reverse engineering by <b>ReverseEngineeringEnthusiasts</b>. Reverse engineered in Kurdistan &lt;3. Biji Kurdistan.</p>
+      <p>Original reverse engineering by <a href="https://github.com/ReverseEngineeringEnthusiasts/Jenny-Mod-Fapcraft" rel="noreferrer"><b>ReverseEngineeringEnthusiasts</b></a>. Reverse engineered in Kurdistan &lt;3. Biji Kurdistan.</p>
     </div>
     <div>
       <p class="eyebrow">Links</p>
-      <p><a href="https://github.com/gsmp-org/fapcraft-gsmp" rel="noreferrer">Repository</a> · <a href="https://github.com/gsmp-org/fapcraft-gsmp/blob/master/neoforge/README.md" rel="noreferrer">Port notes</a> · <a href="https://github.com/gsmp-org/fapcraft-gsmp/blob/master/neoforge/CONTENT-EXCLUSIONS.md" rel="noreferrer">Exclusions</a></p>
+      <p><a href="https://github.com/gsmp-org/fapcraft-gsmp" rel="noreferrer">Repository</a> · <a href="https://github.com/ReverseEngineeringEnthusiasts/Jenny-Mod-Fapcraft" rel="noreferrer">Jenny-Mod-Fapcraft</a> · <a href="https://github.com/ReverseEngineeringEnthusiasts/Jenny-Mod-Fapcraft/releases/latest" rel="noreferrer">1.12.2 releases</a></p>
     </div>
   </div>
   <div class="foot__base">

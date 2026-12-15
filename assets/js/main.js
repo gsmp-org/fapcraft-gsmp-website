@@ -93,30 +93,19 @@
   /* ------------------------------------------------------------------ */
 
   const GIRLS = [
-    { name: 'Jenny', state: 'done', a: '#322640', b: '#c11a85', id: 'sexmod:jenny', voice: '@Lizzywaffler',
-      line: 'The first one ported. Her full menu at the 1.12.2 prices; for doggy she walks to the nearest bed first.' },
-    { name: 'Ellie', state: 'done', a: '#161616', b: '#980000', id: 'sexmod:ellie', voice: '@EndymionVA',
-      line: 'Carry scene, cowgirl and missionary at a bed. She crouches under low ceilings.' },
-    { name: 'Bia', state: 'done', a: '#724530', b: '#6eb24b', id: 'sexmod:bia', voice: '@MissMoonified',
-      line: 'Talk opens a second menu, then she leads you to a bed. Her leaves hide under a helmet.' },
-    { name: 'Slime girl', state: 'done', a: '#c8eca4', b: '#7dcc6a', id: 'sexmod:slime_girl', voice: 'none',
-      line: 'Scenes now start from her menu; walking near her does nothing. Pregnancy is not ported yet.' },
-    { name: 'Bee', state: 'done', a: '#fed668', b: '#43241b', id: 'sexmod:bee', voice: 'none',
-      line: 'She flies. Tame her and she carries a 27-slot chest for you and follows you home.' },
-    { name: 'Luna', state: 'done', a: '#78443b', b: '#792946', id: 'sexmod:luna', voice: '@MacStarVA',
-      line: 'The cat girl. She takes payment in fish, and creepers keep their distance from her.' },
-    { name: 'Allie', state: 'done', a: '#77edfe', b: '#ffffff', id: 'sexmod:allie', voice: 'not credited', note: 'no egg in 1.12.2; colours from her texture',
-      line: 'Rub her lamp for 95 ticks and she appears two blocks ahead. The lamp holds three wishes.' },
-    { name: 'Kobold', state: 'wait', a: '#ffd0ac', b: '#b94a4a', id: 'kobold tribes', voice: '@FlirtyFawn696', note: 'tribe egg in 1.12.2; colours from her texture',
-      line: 'Tribes that take on tasks, ordered with the Dragon Staff. The egg loop needs a decision first.' },
-    { name: 'Goblin', state: 'wait', a: '#009a00', b: '#004c00', id: 'goblin lairs', voice: 'not credited',
-      line: 'Lairs with a queen on her throne, gold thieves to catch, goblins to carry on your shoulder.' },
-    { name: 'Galath', state: 'wait', a: '#ff0000', b: '#ff0000', id: 'boss', voice: 'not credited',
-      line: 'A flying boss fight, then riding her with boost charges. She needs a new way to be befriended.' },
-    { name: 'Manglelie', state: 'out', a: '#f9f9f9', b: '#817ac6', id: 'not ported', voice: 'none',
-      line: 'Left out on purpose, together with the forced scenes.' },
+    { name: 'Jenny', state: 'done', a: '#322640', b: '#c11a85', line: 'Where it all started. The first girl in the port.' },
+    { name: 'Ellie', state: 'done', a: '#161616', b: '#980000', line: 'Strong, a little bossy, and she knows her way to a bed.' },
+    { name: 'Bia', state: 'done', a: '#724530', b: '#6eb24b', line: 'Likes to talk first. Wears leaves in her hair.' },
+    { name: 'Slime girl', state: 'done', a: '#c8eca4', b: '#7dcc6a', line: 'Lives in the swamp. Soft, green and sticky.' },
+    { name: 'Bee', state: 'done', a: '#fed668', b: '#43241b', line: 'She flies, and tamed she carries a chest for you.' },
+    { name: 'Luna', state: 'done', a: '#78443b', b: '#792946', line: 'The cat girl. She takes payment in fish.' },
+    { name: 'Allie', state: 'done', a: '#77edfe', b: '#ffffff', line: 'Rub her lamp and she appears, with three wishes.' },
+    { name: 'Kobold', state: 'wait', a: '#ffd0ac', b: '#b94a4a', line: 'Whole tribes that work for you. Coming later.' },
+    { name: 'Goblin', state: 'wait', a: '#009a00', b: '#004c00', line: 'Lairs, a queen and gold thieves. Coming later.' },
+    { name: 'Galath', state: 'wait', a: '#ff0000', b: '#ff0000', line: 'A flying boss you can ride. Coming later.' },
+    { name: 'Manglelie', state: 'out', a: '#f9f9f9', b: '#817ac6', line: 'Left out of the port on purpose.' },
   ];
-  const STATE_LABEL = { done: 'Ported', wait: 'Decision', out: 'Left out' };
+  const STATE_LABEL = { done: 'Ported', wait: 'Later', out: 'Left out' };
 
   const grid = $('#roster-grid');
   grid.innerHTML = GIRLS.map((g, i) => `
@@ -125,14 +114,6 @@
       <div class="girl__egg" aria-hidden="true">${eggSVG(g.a, g.b)}</div>
       <h3>${esc(g.name)}</h3>
       <p class="girl__line">${esc(g.line)}</p>
-      <div class="girl__more"><div>
-        <dl class="girl__facts">
-          <dt>id</dt><dd>${esc(g.id)}</dd>
-          <dt>voice</dt><dd>${esc(g.voice)}</dd>
-          <dt>egg</dt><dd><i class="swatch" style="background:${g.a}"></i>${g.a} <i class="swatch" style="background:${g.b}"></i>${g.b}</dd>
-          ${g.note ? `<dt>note</dt><dd>${esc(g.note)}</dd>` : ''}
-        </dl>
-      </div></div>
     </article>`).join('');
 
   // Touch screens have no hover: a tap opens a card, a second tap closes it.
@@ -226,7 +207,7 @@
       ['  ', 's'], ['registerSpawnEntity', 'n'], ['("jenny", ', 's'], ['c3', 'x', 'NpcType'], ['.', 's'], ['ᐝ', 'x', 'JENNY'], [', …);', 's'],
     ],
     [
-      ['  ', 's'], ['// 1.12.2 → 26.1.2: ', 's'], ['47 packets', 'x', '2 payloads'], [', server checks all', 's'],
+      ['  ', 's'], ['// ', 's'], ['locked', 'x', 'readable'], [' thanks to ReverseEngineeringEnthusiasts', 's'],
     ],
     [
       ['}', 's'],
@@ -267,18 +248,18 @@
   /* Server check simulator -------------------------------------------- */
 
   const SCENARIOS = {
-    ok:    { packet: 'RequestGirlActionPayload {\n  entityId: 412,\n  optionId: "blowjob"\n}', fail: null,
-             ok: 'Accepted. Payment taken, the scene starts on the server and every nearby player sees the same thing.' },
-    far:   { packet: 'RequestGirlActionPayload {\n  entityId: 412,\n  optionId: "blowjob"\n}', fail: 'range', why: '9.4 blocks (max 6)',
-             no: 'Refused. The girl must be within 6 blocks of the player who asks. During a scene, walking past 12 blocks ends it.' },
-    owner: { packet: 'RequestGirlActionPayload {\n  entityId: 977,\n  optionId: "strip"\n}', fail: 'owner', why: 'belongs to another player',
-             no: "Refused. Another player's companion only answers her master." },
-    busy:  { packet: 'RequestGirlActionPayload {\n  entityId: 412,\n  optionId: "doggy"\n}', fail: 'busy', why: 'already in a scene',
-             no: 'Refused. A scene in progress cannot be joined or taken over by a second player.' },
-    pay:   { packet: 'RequestGirlActionPayload {\n  entityId: 305,\n  optionId: "sex"\n}', fail: 'pay', why: 'needs 3 raw cod',
-             no: "Refused. Luna wants 3 raw cod and the player has none. Nothing is taken, nothing starts." },
-    hack:  { packet: 'RequestGirlActionPayload {\n  entityId: 412,\n  optionId: "give_diamonds"\n}', fail: 'who', why: 'not in her menu',
-             no: 'Ignored. The id is matched against the girl\'s own option list, and the packet carries no player id: the server uses the connection\'s player.' },
+    ok:    { packet: 'Jenny, "blowjob" please', fail: null,
+             ok: 'Yes. You pay, the scene starts, and everyone nearby sees the same thing.' },
+    far:   { packet: 'Jenny, "blowjob" please', fail: 'range', why: 'too far away',
+             no: 'No. You have to be standing near her.' },
+    owner: { packet: 'Ellie, "strip" please', fail: 'owner', why: "someone else's",
+             no: "No. Another player's companion only listens to them." },
+    busy:  { packet: 'Jenny, "doggy" please', fail: 'busy', why: 'already busy',
+             no: "No. Nobody can join or take over someone else's scene." },
+    pay:   { packet: 'Luna, "sex" please', fail: 'pay', why: 'no fish',
+             no: 'No. Luna wants 3 raw cod, and you have none. Nothing is taken.' },
+    hack:  { packet: 'Jenny, "give me diamonds"', fail: 'who', why: 'not on her menu',
+             no: 'Ignored. Only options from her menu count, so a modified game gets nowhere.' },
   };
   const ORDER = ['who', 'range', 'owner', 'busy', 'pay'];
 
@@ -339,10 +320,7 @@
     build: {
       cmd: 'cd neoforge && ./gradlew build',
       out: [
-        ['dim', '> Task :migrateLegacyAssets'],
-        ['dim', '  models, animations, textures, sounds, lang from ../src/main/resources'],
-        ['dim', '> Task :compileJava'],
-        ['dim', '> Task :test'],
+        ['dim', 'building the mod…'],
         ['ok', 'BUILD SUCCESSFUL'],
         ['', 'jar written to build/libs/'],
       ],
@@ -350,18 +328,14 @@
     test: {
       cmd: './gradlew runGameTestServer',
       out: [
-        ['dim', 'Starting GameTest server (no eula, no players)'],
-        ['dim', '  JennyGameTests · EllieGameTests · BiaGameTests · SlimeGirlGameTests'],
-        ['dim', '  BeeGirlGameTests · LunaGameTests · AllieGameTests · CompanionGameTests'],
-        ['dim', '  range · ownership · prices · busy · other players · refusals'],
+        ['dim', 'running the in-game tests…'],
         ['ok', 'All 60 required tests passed :)'],
       ],
     },
     client: {
       cmd: './gradlew runClient',
       out: [
-        ['dim', 'Launching a development client'],
-        ['dim', 'NeoForge 26.1.2.130 · GeckoLib 5.5.3'],
+        ['dim', 'starting Minecraft with the mod…'],
         ['', 'Spawn eggs are in the Spawn Eggs tab; Allie\'s lamp is under Tools.'],
       ],
     },
