@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fapcraft — the 26.1.2 port (18+)</title>
+<meta name="description" content="Adults only (18+). An open-source port of the Fapcraft / Jenny Mod from Forge 1.12.2 to Minecraft 26.1.2, NeoForge and GeckoLib 5.">
+<!-- Adult-content labels, so parental filters and search engines can recognise the site. -->
+<meta name="rating" content="adult">
+<meta name="rating" content="RTA-5042-1996-1400-1577-RTA">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/silkscreen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  // Runs before first paint: only a visitor who already confirmed their age skips the gate.
+  try { if (localStorage.getItem('fc-age-ok') === '1') document.documentElement.classList.replace('locked', 'unlocked'); } catch (e) {}
+</script>
+</head>
+<body>
+
+<!-- ===================== AGE GATE ===================== -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-text">
+  <div class="gate__card">
+    <div class="gate__badge" aria-hidden="true"><span>18</span><i>+</i></div>
+    <p class="eyebrow">Content warning</p>
+    <h1 id="gate-title" class="gate__title">This site is for adults only.</h1>
+    <div id="gate-text" class="gate__text">
+      <p>Fapcraft is a Minecraft mod with sexual content. This site describes the mod and links to its source code and downloads. It contains no explicit images, but the subject is adult material.</p>
+      <p>Continue only if you are <strong>18 or older</strong> (or the age of majority where you live) and you are allowed to view adult material there.</p>
+    </div>
+    <div class="gate__actions">
+      <button class="btn btn--solid" id="gate-yes" type="button">I am 18 or older, enter</button>
+      <a class="btn btn--ghost" id="gate-no" href="https://www.google.com/" rel="noreferrer">I am under 18, leave</a>
+    </div>
+    <p class="gate__fine">Your answer is kept in this browser only (local storage). Nothing is sent anywhere.</p>
+  </div>
+  <noscript>
+    <div class="gate__noscript">This adults-only site needs JavaScript for its age check. Turn JavaScript on to continue.</div>
+  </noscript>
+</div>
+
+<!-- ===================== SITE ===================== -->
+<div class="site" id="site">
+
+<div class="grain" aria-hidden="true"></div>
+<div class="progress-line" aria-hidden="true"><span id="scroll-progress"></span></div>
+
+<header class="nav" id="nav">
+  <a class="nav__mark" href="#top" aria-label="Fapcraft, back to top">
+    <span class="egg-slot" data-a="#c11a85" data-b="#322640" aria-hidden="true"></span>
+    <span>FAPCRAFT</span>
+  </a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#status">Status</a>
+    <a href="#roster">Roster</a>
+    <a href="#server">Server</a>
+    <a href="#build">Build</a>
+    <a href="#play">Play 1.12.2</a>
+  </nav>
+  <a class="nav__cta" href="https://github.com/gsmp-org/fapcraft-gsmp" rel="noreferrer">Source <span aria-hidden="true">↗</span></a>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__meta">
+    <span class="tag tag--warn">18+ only</span>
+    <span class="tag">GPLv3</span>
+    <span class="tag tag--live"><i></i>port in progress</span>
+  </div>
+
+  <h1 class="hero__title" aria-label="Taken apart in 1.12.2. Rebuilt for 26.1.2.">
+    <span class="line"><span class="word">Taken</span> <span class="word">apart</span> <span class="word">in</span> <span class="word ver ver--old">1.12.2</span></span>
+    <span class="line"><span class="word">Rebuilt</span> <span class="word">for</span> <span class="word ver ver--new">26.1.2</span><span class="word dot">.</span></span>
+  </h1>
+
+  <div class="hero__grid">
+    <p class="hero__lede">
+      Fapcraft (the Jenny Mod) was a closed, obfuscated 1.12.2 Forge mod. We deobfuscated it,
+      named every class, and are now porting it to <b>Minecraft 26.1.2</b> on <b>NeoForge</b> with
+      <b>GeckoLib&nbsp;5</b>, with the server checking every request instead of trusting the client.
+    </p>
+    <div class="hero__stack" aria-label="Target platform">
+      <div class="stack-row"><span>Minecraft</span><b>26.1.2</b></div>
+      <div class="stack-row"><span>Loader</span><b>NeoForge 26.1.2.130</b></div>
+      <div class="stack-row"><span>Animation</span><b>GeckoLib 5.5.3</b></div>
+      <div class="stack-row"><span>Java</span><b>25</b></div>
+    </div>
+  </div>
+
+  <figure class="deob reveal" aria-label="Animated example: obfuscated names being resolved into readable class names">
+    <figcaption class="deob__head">
+      <span class="deob__file">deobf.log</span>
+      <span class="deob__status" id="deob-status">resolving</span>
+    </figcaption>
+    <div class="deob__body" id="deob" aria-hidden="true"></div>
+  </figure>
+
+  <a class="hero__scroll" href="#numbers"><span>scroll</span><i></i></a>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Jenny</span><b>✦</b><span>Ellie</span><b>✦</b><span>Bia</span><b>✦</b><span>Slime girl</span><b>✦</b><span>Bee</span><b>✦</b><span>Luna</span><b>✦</b><span>Allie</span><b>✦</b><span>server-side scenes</span><b>✦</b><span>GameTests</span><b>✦</b>
+    <span>Jenny</span><b>✦</b><span>Ellie</span><b>✦</b><span>Bia</span><b>✦</b><span>Slime girl</span><b>✦</b><span>Bee</span><b>✦</b><span>Luna</span><b>✦</b><span>Allie</span><b>✦</b><span>server-side scenes</span><b>✦</b><span>GameTests</span><b>✦</b>
+  </div>
+</div>
+
+<!-- NUMBERS -->
+<section class="numbers" id="numbers">
+  <div class="numbers__head reveal">
+    <p class="eyebrow">01 — In numbers</p>
+    <h2>Less code, fewer ways in.</h2>
+  </div>
+  <div class="numbers__grid">
+    <article class="num reveal">
+      <div class="num__pair"><span class="num__from" data-count="47">0</span><span class="num__arrow">→</span><span class="num__to" data-count="2">0</span></div>
+      <h3>network packets</h3>
+      <p>About 47 packets in 1.12.2, many of them trusting the client, are replaced by two payloads the server validates.</p>
+    </article>
+    <article class="num reveal">
+      <div class="num__pair"><span class="num__from" data-count="351">0</span><span class="num__arrow">→</span><span class="num__to" data-count="43">0</span></div>
+      <h3>Java files</h3>
+      <p>351 decompiled files (about 69,000 lines) against 43 in the port (about 6,000), measured after Jenny, Ellie and the companions.</p>
+    </article>
+    <article class="num reveal">
+      <div class="num__pair"><span class="num__to num__to--solo" data-count="60">0</span></div>
+      <h3>GameTests passing</h3>
+      <p>In-game tests on a real test server cover scene flow, range, ownership, prices, other players and every girl's refusals.</p>
+    </article>
+    <article class="num reveal">
+      <div class="num__pair"><span class="num__to num__to--solo" data-count="7">0</span><span class="num__of">/ 11</span></div>
+      <h3>characters ported</h3>
+      <p>Seven girls are in. Kobolds, goblins and Galath wait on design decisions; Manglelie stays out on purpose.</p>
+    </article>
+  </div>
+</section>
+
+<!-- STATUS -->
+<section class="status" id="status">
+  <div class="section-head reveal">
+    <p class="eyebrow">02 — Port status</p>
+    <h2>Where the port stands.</h2>
+    <p class="section-head__sub">Updated December 2026. Not ready to play yet: expect missing features and breaking changes.</p>
+  </div>
+
+  <div class="meter reveal" role="img" aria-label="Areas in the list below: 4 of 7 done, 1 waiting on a decision, 2 not started">
+    <div class="meter__bar">
+      <span class="meter__seg meter__seg--done" style="--w:57.1%"></span>
+      <span class="meter__seg meter__seg--wait" style="--w:14.3%"></span>
+      <span class="meter__seg meter__seg--todo" style="--w:28.6%"></span>
+    </div>
+    <div class="meter__legend">
+      <span><i class="k k--done"></i>Done</span>
+      <span><i class="k k--wait"></i>Needs a decision</span>
+      <span><i class="k k--todo"></i>Not started</span>
+      <span class="meter__basis">share of the areas listed below, left-out content not counted</span>
+    </div>
+  </div>
+
+  <ol class="ledger">
+    <li class="ledger__row reveal" data-state="done"><span class="ledger__state">Done</span><span class="ledger__area">Scene engine, server validation, partner rendering, HUD, controls</span><span class="ledger__note">Timings read from the animation files; every player sees the same scene.</span></li>
+    <li class="ledger__row reveal" data-state="done"><span class="ledger__state">Done</span><span class="ledger__area">Companions</span><span class="ledger__note">Follow, home, equipment screen, armor by material, melee and bow combat, downed instead of dead.</span></li>
+    <li class="ledger__row reveal" data-state="done"><span class="ledger__state">Done</span><span class="ledger__area">Jenny, Ellie, Bia</span><span class="ledger__note">Entities, models, menus, dialogue, sounds; bed scenes share one bed search.</span></li>
+    <li class="ledger__row reveal" data-state="done"><span class="ledger__state">Done</span><span class="ledger__area">Slime girl, Bee, Luna, Allie</span><span class="ledger__note">Scenes start from their menu. Pregnancy, Luna's idle fishing and natural spawns are still to come.</span></li>
+    <li class="ledger__row reveal" data-state="wait"><span class="ledger__state">Decision</span><span class="ledger__area">Kobold tribes, goblins, Galath</span><span class="ledger__note">Parts of their 1.12.2 content need a rework before porting.</span></li>
+    <li class="ledger__row reveal" data-state="todo"><span class="ledger__state">To do</span><span class="ledger__area">Items, commands, world generation, natural spawns, config</span><span class="ledger__note">12 items, 5 commands, houses, loot tables and <code>sexmod.json</code>.</span></li>
+    <li class="ledger__row reveal" data-state="todo"><span class="ledger__state">To do</span><span class="ledger__area">Player forms, NPC editor wand, custom models, guide book</span><span class="ledger__note">The customisation side of the mod.</span></li>
+    <li class="ledger__row reveal" data-state="out"><span class="ledger__state">Left out</span><span class="ledger__area">Manglelie, forced scenes, potion on NPC girls</span><span class="ledger__note">Not ported, on purpose. See below.</span></li>
+  </ol>
+</section>
+
+<!-- ROSTER -->
+<section class="roster" id="roster">
+  <div class="section-head reveal">
+    <p class="eyebrow">03 — Roster</p>
+    <h2>Every girl, by her spawn egg.</h2>
+    <p class="section-head__sub">Egg colours are the ones registered in the 1.12.2 source. Hover an egg; tap one on a phone.</p>
+  </div>
+
+  <div class="roster__grid" id="roster-grid">
+    <!-- filled by main.js from the data below so the markup stays short -->
+  </div>
+</section>
+
+<!-- SERVER DECIDES -->
+<section class="server" id="server">
+  <div class="server__intro reveal">
+    <p class="eyebrow">04 — Design</p>
+    <h2>The client asks.<br><em>The server decides.</em></h2>
+    <p>The 1.12.2 mod trusted whatever a client sent: any player could teleport other players, overwrite inventories or give themselves diamonds. In the port, a client sends only an option id or a scene input. The server runs every check before anything happens.</p>
+    <p class="server__try">Pick a request and watch it go through the checks.</p>
+    <div class="scenario" role="radiogroup" aria-label="Request to simulate">
+      <button type="button" role="radio" aria-checked="true" data-s="ok">Normal request</button>
+      <button type="button" role="radio" aria-checked="false" data-s="far">Too far away</button>
+      <button type="button" role="radio" aria-checked="false" data-s="owner">Someone else's girl</button>
+      <button type="button" role="radio" aria-checked="false" data-s="busy">She is busy</button>
+      <button type="button" role="radio" aria-checked="false" data-s="pay">Can't pay</button>
+      <button type="button" role="radio" aria-checked="false" data-s="hack">Modified client</button>
+    </div>
+  </div>
+
+  <div class="flow reveal" aria-live="polite">
+    <div class="flow__packet">
+      <span class="flow__label">client → server</span>
+      <code id="packet">{ "option": "blowjob" }</code>
+    </div>
+    <ol class="flow__checks" id="checks">
+      <li data-c="who"><span class="dot"></span><span class="t">Who is asking?</span><span class="r"></span></li>
+      <li data-c="range"><span class="dot"></span><span class="t">Within range?</span><span class="r"></span></li>
+      <li data-c="owner"><span class="dot"></span><span class="t">Owns her, or she's free?</span><span class="r"></span></li>
+      <li data-c="busy"><span class="dot"></span><span class="t">Is she busy?</span><span class="r"></span></li>
+      <li data-c="pay"><span class="dot"></span><span class="t">Can they pay?</span><span class="r"></span></li>
+    </ol>
+    <div class="flow__result" id="result"><span>waiting…</span></div>
+  </div>
+</section>
+
+<!-- LEFT OUT -->
+<section class="leftout">
+  <div class="leftout__inner reveal">
+    <p class="eyebrow">05 — Not carried over</p>
+    <h2>Every scene in the port is consensual.</h2>
+    <div class="leftout__cols">
+      <p>The player picks each scene from the girl's menu, both characters are adults, and the player can leave at any time. 1.12.2 content that doesn't fit is left out: forced scenes, Manglelie, and the horny potion used on NPC girls.</p>
+      <p>Scenes that started when a player simply walked close to the bee or the slime girl now start from their menu instead. <code>CONTENT-EXCLUSIONS.md</code> lists each item, where it sits in the 1.12.2 source and why it was left out.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUILD -->
+<section class="build" id="build">
+  <div class="section-head reveal">
+    <p class="eyebrow">06 — Build it</p>
+    <h2>Three commands and Java 25.</h2>
+    <p class="section-head__sub">The jar needs NeoForge 26.1.2 and GeckoLib 5.5.3 or later. 1.12.2 assets are converted at build time, so both versions share one copy.</p>
+  </div>
+
+  <div class="term reveal">
+    <div class="term__bar">
+      <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="term__tabs" role="tablist" aria-label="Gradle task">
+        <button role="tab" aria-selected="true" data-t="build">build</button>
+        <button role="tab" aria-selected="false" data-t="test">gametest</button>
+        <button role="tab" aria-selected="false" data-t="client">client</button>
+      </div>
+      <button class="term__copy" id="copy" type="button">copy</button>
+    </div>
+    <pre class="term__body" id="term" aria-live="polite"></pre>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section class="play" id="play">
+  <div class="section-head reveal">
+    <p class="eyebrow">07 — Play today</p>
+    <h2>Until the port is done, play 1.12.2.</h2>
+    <p class="section-head__sub">The 1.12.2 build is the last playable one, with many bug fixes and a custom model browser. Get it only from the official releases page below.</p>
+  </div>
+
+  <div class="steps reveal">
+    <div class="steps__tabs" role="tablist" aria-label="Launcher">
+      <button role="tab" aria-selected="true" data-p="prism">Prism Launcher <small>recommended</small></button>
+      <button role="tab" aria-selected="false" data-p="win">Windows</button>
+      <button role="tab" aria-selected="false" data-p="nix">Linux / macOS</button>
+    </div>
+    <ol class="steps__list" id="steps"></ol>
+    <a class="btn btn--solid steps__dl" href="https://github.com/ReverseEngineeringEnthusiasts/Jenny-Mod-Fapcraft/releases/latest" rel="noreferrer">Latest 1.12.2 release <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<!-- ORIGINS -->
+<section class="origins">
+  <div class="origins__grid">
+    <div class="reveal">
+      <p class="eyebrow">08 — Origins</p>
+      <h2>Readable source, so you can check it yourself.</h2>
+    </div>
+    <div class="origins__text reveal">
+      <p>The later official builds were obfuscated with ZKM&nbsp;13. They were deobfuscated, decompiled and remapped until every class, method and field had a meaningful name, and the pipeline is documented in the repository.</p>
+      <p>Searching for "Jenny Mod" leads to sites full of malware and adware, and the remaining "official" channel asks for government ID on Discord. With the full source here, you can see what the mod does: the only outside connection it makes is to the Mojang API, to fetch player skins.</p>
+      <aside class="callout">
+        <b>Never give your ID to anyone</b> to download a Minecraft mod.
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__big" aria-hidden="true">FAPCRAFT</div>
+  <div class="foot__grid">
+    <div>
+      <p class="eyebrow">License</p>
+      <p>GNU General Public License v3.0, with additional terms under section 7.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Attribution</p>
+      <p>Original reverse engineering by <b>ReverseEngineeringEnthusiasts</b>. Reverse engineered in Kurdistan &lt;3. Biji Kurdistan.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Links</p>
+      <p><a href="https://github.com/gsmp-org/fapcraft-gsmp" rel="noreferrer">Repository</a> · <a href="https://github.com/gsmp-org/fapcraft-gsmp/blob/master/neoforge/README.md" rel="noreferrer">Port notes</a> · <a href="https://github.com/gsmp-org/fapcraft-gsmp/blob/master/neoforge/CONTENT-EXCLUSIONS.md" rel="noreferrer">Exclusions</a></p>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span class="tag tag--warn">18+</span>
+    <span>Adults only. Not affiliated with Mojang or Microsoft.</span>
+    <button type="button" class="linkish" id="reset-age">Forget my age answer</button>
+  </div>
+</footer>
+
+</div>
+
+
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
